@@ -11,6 +11,7 @@ class RootCheckerTest {
     private class FakeProbe(
         override val buildTags: String? = "release-keys",
         override val searchPath: String? = "/product/bin:/system/bin/",
+        override val kernelVersion: String? = "6.1.75-android14-11-g123-ab456",
         val files: Set<String> = emptySet(),
         val which: String? = null,
         val nativeSu: Boolean = false,
@@ -26,6 +27,7 @@ class RootCheckerTest {
         override fun isInstalled(packageName: String) = packageName in packages
         override fun systemProperties() = properties
         override fun mounts() = mountLines
+        override fun bootState(): BootState? = null
         override fun isRootGranted(): Boolean {
             askedForRoot = true
             return rootGranted
@@ -62,6 +64,21 @@ class RootCheckerTest {
         assertEquals(setOf(RootSignal.MAGISK_BINARY), signals(FakeProbe(files = setOf("/sbin/magisk"))))
         assertEquals(setOf(RootSignal.ROOT_MANAGER_APP), signals(FakeProbe(packages = setOf("com.topjohnwu.magisk"))))
         assertEquals(setOf(RootSignal.TEST_KEYS), signals(FakeProbe(buildTags = "test-keys")))
+    }
+
+    @Test
+    fun `kernel root tools are found by app or by kernel name`() {
+        fun check(probe: RootProbe) = RootChecker(probe).check()
+        val bySuApp = check(FakeProbe(packages = setOf("me.weishu.kernelsu")))
+        assertEquals(setOf(RootSignal.ROOT_MANAGER_APP), bySuApp.signals)
+        assertTrue(bySuApp.hasKernelSu)
+        assertFalse(bySuApp.hasAPatch)
+        assertTrue(check(FakeProbe(packages = setOf("me.bmax.apatch"))).hasAPatch)
+
+        val byKernel = check(FakeProbe(kernelVersion = "5.10.198-KernelSU-Next"))
+        assertEquals(setOf(RootSignal.ROOT_KERNEL), byKernel.signals)
+        assertTrue(byKernel.hasKernelSu)
+        assertFalse(check(FakeProbe(kernelVersion = "4.14.190-perf-g12ksu34")).isRooted)
     }
 
     @Test

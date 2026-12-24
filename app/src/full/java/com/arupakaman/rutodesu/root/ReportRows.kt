@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Build
 import android.provider.Settings
 import com.arupakaman.rutodesu.R
+import com.arupakaman.rutodesu.root.BootState.SecurityLevel
+import com.arupakaman.rutodesu.root.BootState.VerifiedBoot
 
 /** The full list shown in the pro and F-Droid apps. */
 fun reportRows(context: Context, report: RootReport): List<InfoRow> = with(context) {
@@ -16,6 +18,8 @@ fun reportRows(context: Context, report: RootReport): List<InfoRow> = with(conte
         getString(R.string.title_busybox_path) to pathOrHyphen(report.busyBoxPath),
         getString(R.string.title_magisk) to installedOrNot(report.magiskPath != null),
         getString(R.string.title_magisk_path) to pathOrHyphen(report.magiskPath),
+        getString(R.string.title_kernelsu) to installedOrNot(report.hasKernelSu),
+        getString(R.string.title_apatch) to installedOrNot(report.hasAPatch),
         getString(R.string.title_xposed) to installedOrNot(report.isXposedInstalled),
         getString(R.string.title_root_given) to
             getString(if (RootSignal.ROOT_GRANTED in report.signals) R.string.action_yes else R.string.action_no),
@@ -29,6 +33,30 @@ fun reportRows(context: Context, report: RootReport): List<InfoRow> = with(conte
         getString(R.string.title_kernel) to (System.getProperty("os.name") ?: unknown),
         getString(R.string.title_kernel_version) to (System.getProperty("os.version") ?: unknown),
         getString(R.string.title_bootloader) to Build.BOOTLOADER,
+        getString(R.string.title_bootloader_state) to getString(
+            when (report.bootState?.isBootloaderLocked) {
+                true -> R.string.msg_locked
+                false -> R.string.msg_unlocked
+                null -> R.string.msg_unknown
+            }
+        ),
+        getString(R.string.title_verified_boot) to getString(
+            when (report.bootState?.verifiedBoot) {
+                VerifiedBoot.VERIFIED -> R.string.msg_boot_verified
+                VerifiedBoot.SELF_SIGNED -> R.string.msg_boot_custom_key
+                VerifiedBoot.UNVERIFIED -> R.string.msg_boot_not_verified
+                VerifiedBoot.FAILED -> R.string.msg_boot_failed
+                null -> R.string.msg_unknown
+            }
+        ),
+        getString(R.string.title_key_attestation) to getString(
+            when (report.bootState?.securityLevel) {
+                SecurityLevel.SOFTWARE -> R.string.msg_attestation_software
+                SecurityLevel.TRUSTED_ENVIRONMENT -> R.string.msg_attestation_tee
+                SecurityLevel.STRONGBOX -> R.string.msg_attestation_strongbox
+                null -> R.string.msg_attestation_unsupported
+            }
+        ),
         getString(R.string.title_runtime) to "ART",
         getString(R.string.title_developer_mode) to
             getString(if (isDeveloperModeOn()) R.string.msg_on else R.string.msg_off),

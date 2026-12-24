@@ -5,6 +5,9 @@ interface RootProbe {
     val buildTags: String?
     val searchPath: String?
 
+    /** Kernel version, such as `6.1.75-android14-11`. */
+    val kernelVersion: String?
+
     fun fileExists(path: String): Boolean
 
     /** Path printed by `which su`, or null. */
@@ -22,4 +25,7 @@ interface RootProbe {
 
     /** Runs `su -c id`. The root manager may ask the user for permission. */
     fun isRootGranted(): Boolean
+
+    /** Null if the phone can't tell, or if this version of the app doesn't show it. */
+    fun bootState(): BootState?
 }

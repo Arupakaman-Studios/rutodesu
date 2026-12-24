@@ -28,7 +28,10 @@ class HomeViewModelTest {
         rootManagerApps = emptyList(),
         rootCloakingApps = emptyList(),
         potentiallyUnwantedApps = emptyList(),
-        isXposedInstalled = false
+        isXposedInstalled = false,
+        hasKernelSu = false,
+        hasAPatch = false,
+        bootState = null
     )
 
     @Before

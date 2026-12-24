@@ -1,12 +1,16 @@
 package com.arupakaman.rutodesu.uiModules
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import com.arupakaman.rutodesu.BuildConfig
 import com.arupakaman.rutodesu.R
 import com.arupakaman.rutodesu.utils.reportExceptionToCrashlytics
+import com.arupakaman.rutodesu.utils.toast
 
 
 fun Context.openContactMail(msg: String? = null){
@@ -53,4 +57,19 @@ fun Context.openAppInStore(id: String = BuildConfig.APPLICATION_ID) {
     }.onFailure {
         it.reportExceptionToCrashlytics("openAppInStore")
     }
+}
+
+fun Context.shareReport(text: String) {
+    val intent = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    runCatching {
+        startActivity(Intent.createChooser(intent, getString(R.string.title_share_via)))
+    }.onFailure {
+        it.reportExceptionToCrashlytics("shareReport")
+    }
+}
+
+fun Context.copyReport(text: String) {
+    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("rutodesu", text))
+    // Android 13+ shows its own message.
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) toast(R.string.msg_report_copied)
 }

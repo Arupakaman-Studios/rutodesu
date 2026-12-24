@@ -3,6 +3,7 @@ package com.arupakaman.rutodesu.root
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import com.arupakaman.rutodesu.BuildConfig
 import com.scottyab.rootbeer.RootBeerNative
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -12,6 +13,8 @@ class AndroidRootProbe(private val context: Context) : RootProbe {
     override val buildTags: String? get() = Build.TAGS
 
     override val searchPath: String? get() = System.getenv("PATH")
+
+    override val kernelVersion: String? get() = System.getProperty("os.version")
 
     override fun fileExists(path: String): Boolean = runCatching { File(path).exists() }.getOrDefault(false)
 
@@ -39,6 +42,8 @@ class AndroidRootProbe(private val context: Context) : RootProbe {
 
     override fun isRootGranted(): Boolean =
         run("su", "-c", "id", timeoutSeconds = ROOT_PROMPT_SECONDS).any { "uid=0" in it }
+
+    override fun bootState(): BootState? = if (BuildConfig.isAdsOn) null else KeyAttestation.readBootState()
 
     /** Output lines of a command, or an empty list if it is missing, fails to start or takes too long. */
     private fun run(vararg command: String, timeoutSeconds: Long = COMMAND_SECONDS): List<String> = runCatching {

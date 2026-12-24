@@ -19,13 +19,16 @@ import com.arupakaman.rutodesu.R
 import com.arupakaman.rutodesu.ads.Ads
 import com.arupakaman.rutodesu.ads.BannerAd
 import com.arupakaman.rutodesu.data.AppLanguage
+import com.arupakaman.rutodesu.root.InfoRow
 import com.arupakaman.rutodesu.root.deviceRow
 import com.arupakaman.rutodesu.root.reportRows
 import com.arupakaman.rutodesu.uiModules.RutodesuScaffold
+import com.arupakaman.rutodesu.uiModules.copyReport
 import com.arupakaman.rutodesu.uiModules.openAppInStore
 import com.arupakaman.rutodesu.uiModules.settings.SettingsScreen
 import com.arupakaman.rutodesu.uiModules.settings.SettingsViewModel
 import com.arupakaman.rutodesu.uiModules.theme.RutodesuTheme
+import com.arupakaman.rutodesu.uiModules.shareReport
 import com.arupakaman.rutodesu.uiModules.theme.ThemeMode
 
 /** The app's only activity. Home screen shortcuts point at this class name, so don't move or rename it. */
@@ -74,25 +77,38 @@ class ActivityHome : AppCompatActivity() {
     private fun Home() {
         val state by viewModel.uiState.collectAsStateWithLifecycle()
         val report = state.report
+        val verdict = when (report?.isRooted) {
+            null -> Verdict.UNCHECKED
+            true -> Verdict.ROOTED
+            false -> Verdict.NOT_ROOTED
+        }
+        val rows = remember(report) { report?.let { reportRows(this, it) } ?: listOf(deviceRow(this)) }
         HomeScreen(
-            verdict = when (report?.isRooted) {
-                null -> Verdict.UNCHECKED
-                true -> Verdict.ROOTED
-                false -> Verdict.NOT_ROOTED
-            },
+            verdict = verdict,
             isChecking = state.isChecking,
-            rows = remember(report) { report?.let { reportRows(this, it) } ?: listOf(deviceRow(this)) },
+            rows = rows,
             onCheck = {
                 viewModel.check()
                 ads.onRootCheck()
             },
-            onMoreInfo = if (BuildConfig.isAdsOn) {
-                { openAppInStore(getString(R.string.pro_package_name)) }
+            actions = if (BuildConfig.isAdsOn) {
+                listOf(
+                    InfoAction(R.string.title_get_more_info) { openAppInStore(getString(R.string.pro_package_name)) }
+                )
             } else {
-                null
+                listOf(
+                    InfoAction(R.string.action_copy) { copyReport(reportText(verdict, rows)) },
+                    InfoAction(R.string.title_share) { shareReport(reportText(verdict, rows)) }
+                )
             },
             banner = { BannerAd(ads) }
         )
+    }
+
+    private fun reportText(verdict: Verdict, rows: List<InfoRow>): String {
+        val result = getString(if (verdict == Verdict.ROOTED) R.string.title_rooted else R.string.title_not_rooted)
+        return (listOf(getString(R.string.title_result) to result) + rows)
+            .joinToString("\n") { (name, value) -> "$name : $value" }
     }
 
     @Composable
