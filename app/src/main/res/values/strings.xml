@@ -93,7 +93,7 @@
     <string name="msg_enter_your_message">enter your message here…</string>
     <string name="msg_share_rutodesu">Hey, \nCheckout this app that lets you confirm if your device is rotted or not with many other information. Get it from : \n</string>
     <string name="msg_about_rutodesu">rutodesu is developed by <a href="https://www.linkedin.com/in/nareshnathnnk/">Naresh Nath</a> of Arupakaman Studios. Arupakaman Studios is a group of independent developers working on various applications and services. \nYou can send us your feedback and app suggestions via email.</string>
-    <string name="msg_about_root">No root detection app can ever been 100% effective as when the user is root they are basically god on the device.</string>
+    <string name="msg_about_root" formatted="false">No root detection app can ever been 100% effective as when the user is root they are basically god on the device.</string>
 
 
     <!-- Description -->

@@ -1,7 +1,16 @@
 package com.arupakaman.rutodesu.uiModules.home
 
 import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
+import androidx.activity.addCallback
+import androidx.activity.enableEdgeToEdge
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -43,6 +52,8 @@ class ActivityHome : BaseAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(mBinding.root)
+        drawEdgeToEdge()
+        onBackPressedDispatcher.addCallback(this) { handleBack() }
         mBinding{
 
             mAdsUtil = AdsUtil(this@ActivityHome)
@@ -136,23 +147,49 @@ class ActivityHome : BaseAppCompatActivity() {
 
     private var lastBackPressed = 0L
 
-    override fun onBackPressed() {
+    private fun handleBack() {
         when{
             (mBinding.actRootView.currentState == R.id.end) -> {
                 mBinding.actRootView.transitionToStart()
             }
             (supportFragmentManager.backStackEntryCount > 0) ->{
                 mAdapterDrawer.setSelected()
-                super.onBackPressed()
+                supportFragmentManager.popBackStack()
             }
             ((lastBackPressed + 1000) < System.currentTimeMillis()) -> {
                 lastBackPressed = System.currentTimeMillis()
                 toast(R.string.msg_home_back_press_again_to_exit)
             }
-            else -> super.onBackPressed()
+            else -> finish()
         }
     }
 
+    /**
+     * Android 15+ always draws the app behind the system bars. This keeps the content clear of them
+     * and paints the strip behind the status bar in the drawer colour, as the old theme did.
+     */
+    private fun drawEdgeToEdge() {
+        val statusBarColor = getColorAttrCompat(com.google.android.material.R.attr.colorPrimaryVariant)
+        val hasDarkBars = ColorUtils.calculateLuminance(statusBarColor) < 0.5
+        val barStyle =
+            if (hasDarkBars) SystemBarStyle.dark(Color.TRANSPARENT)
+            else SystemBarStyle.light(Color.TRANSPARENT, Color.BLACK)
+        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+
+        val background = LayerDrawable(
+            arrayOf(
+                ColorDrawable(statusBarColor),
+                ColorDrawable(getColorAttrCompat(androidx.appcompat.R.attr.colorPrimary))
+            )
+        )
+        mBinding.actRootView.background = background
+        ViewCompat.setOnApplyWindowInsetsListener(mBinding.actRootView) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            background.setLayerInsetTop(1, bars.top)
+            WindowInsetsCompat.CONSUMED
+        }
+    }
 
     private fun fragmentNav(pos: Int){
         fun commitFrag(frag: Fragment, tag: String){
