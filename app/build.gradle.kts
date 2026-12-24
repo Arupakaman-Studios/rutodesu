@@ -173,6 +173,7 @@ dependencies {
     "adsGPlayImplementation"(platform(libs.firebase.bom))
     "adsGPlayImplementation"(libs.firebase.crashlytics)
     "adsGPlayImplementation"(libs.play.services.ads)
+    "adsGPlayImplementation"(libs.ump)
 
     "proGPlayImplementation"(platform(libs.firebase.bom))
     "proGPlayImplementation"(libs.firebase.crashlytics)

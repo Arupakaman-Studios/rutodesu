@@ -3,9 +3,6 @@
     <string name="app_name" translatable="false">rutodesu</string>
     <string name="title_rutodesu_pro" translatable="false">rutodesu pro</string>
 
-    <string name="key_ad_mob_app_id" translatable="false">ca-app-pub-7574266774319612~3495644221</string>
-    <string name="key_ad_mob_banner_id" translatable="false">ca-app-pub-7574266774319612/7969590754</string>
-    <string name="key_ad_mob_interstitial_id" translatable="false">ca-app-pub-7574266774319612/9793792409</string>
     <string name="email_publisher" translatable="false">arupakamanstudios@gmail.com</string>
     <string name="pro_package_name" translatable="false">com.arupakaman.rutodesu.pro</string>
 
@@ -43,6 +40,7 @@
     <string name="title_dark">dark</string>
     <string name="title_system">system</string>
     <string name="title_zebrine">zebrine</string>
+    <string name="title_privacy_choices">privacy choices</string>
     <string name="title_change_language">change language</string>
     <string name="title_busybox" translatable="false">busybox</string>
     <string name="title_su_path" translatable="false">su path</string>

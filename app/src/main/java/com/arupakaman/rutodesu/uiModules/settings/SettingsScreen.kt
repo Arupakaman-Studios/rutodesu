@@ -56,6 +56,7 @@ import com.arupakaman.rutodesu.uiModules.theme.RutodesuTheme
 import com.arupakaman.rutodesu.uiModules.theme.TextStyles
 import com.arupakaman.rutodesu.uiModules.theme.ThemeMode
 
+/** @param onPrivacyChoices opens the ad consent choices, or null where there are none to show. */
 @Composable
 fun SettingsScreen(
     themeMode: ThemeMode,
@@ -63,7 +64,8 @@ fun SettingsScreen(
     languages: List<String>,
     selectedLanguage: Int,
     onLanguageSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onPrivacyChoices: (() -> Unit)? = null
 ) {
     val palette = RutodesuTheme.palette
     var isLanguageDialogOpen by rememberSaveable { mutableStateOf(false) }
@@ -92,6 +94,18 @@ fun SettingsScreen(
                     style = TextStyles.small,
                     color = palette.text,
                     modifier = Modifier.padding(top = 5.dp)
+                )
+            }
+            if (onPrivacyChoices != null) {
+                Text(
+                    text = stringResource(R.string.title_privacy_choices),
+                    style = TextStyles.body,
+                    color = palette.text,
+                    modifier = Modifier
+                        .padding(top = 5.dp)
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button, onClick = onPrivacyChoices)
+                        .padding(vertical = 15.dp)
                 )
             }
         }
