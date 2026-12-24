@@ -46,7 +46,10 @@ class AndroidRootProbe(private val context: Context) : RootProbe {
         process.outputStream.close()
         // Stops the process if it hangs, which also ends the read below.
         val watchdog = Thread {
-            runCatching { if (!process.waitFor(timeoutSeconds, TimeUnit.SECONDS)) process.destroy() }
+            runCatching {
+                TimeUnit.SECONDS.sleep(timeoutSeconds)
+                process.destroy()
+            }
         }.apply { isDaemon = true; start() }
         try {
             process.inputStream.bufferedReader().readLines()
