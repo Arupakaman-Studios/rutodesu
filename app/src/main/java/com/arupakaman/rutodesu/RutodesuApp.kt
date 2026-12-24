@@ -2,17 +2,12 @@ package com.arupakaman.rutodesu
 
 import android.content.Context
 import android.content.res.Configuration
-import androidx.multidex.MultiDexApplication
+import android.app.Application
 import com.arupakaman.rutodesu.data.RutodesuSharedPrefs
-import com.arupakaman.rutodesu.uiModules.settings.FragmentSettings
 import com.arupakaman.rutodesu.utils.DefaultExceptionHandler
 import com.arupakaman.rutodesu.utils.LocaleHelper
 
-class RutodesuApp : MultiDexApplication() {
-
-    companion object{
-
-    }
+class RutodesuApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
@@ -22,9 +17,6 @@ class RutodesuApp : MultiDexApplication() {
 
         //Init
         RutodesuSharedPrefs.getInstance(this)
-
-        /*val theme = mPrefs.selectedThemeMode
-        if (theme < 3) FragmentSettings.updateTheme(theme)*/
 
     }
 
