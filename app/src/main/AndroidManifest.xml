@@ -69,8 +69,7 @@
         android:theme="@style/Theme.Rutodesu.Splash">
 
         <activity android:name=".uiModules.home.ActivityHome"
-            android:exported="true"
-            android:screenOrientation="portrait">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

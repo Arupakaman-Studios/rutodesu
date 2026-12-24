@@ -2,6 +2,9 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.roborazzi)
     alias(libs.plugins.google.services) apply false
     alias(libs.plugins.firebase.crashlytics) apply false
 }
@@ -88,11 +91,9 @@ android {
         named("adsGPlay") { kotlin.directories.add("src/gplay/java") }
         named("proGPlay") {
             kotlin.directories.addAll(listOf("src/gplay/java", "src/adFree/java", "src/full/java"))
-            res.directories.add("src/adFree/res")
         }
         named("fDroid") {
             kotlin.directories.addAll(listOf("src/adFree/java", "src/full/java"))
-            res.directories.add("src/adFree/res")
         }
     }
 
@@ -107,9 +108,24 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     buildFeatures {
-        viewBinding = true
+        compose = true
         buildConfig = true
+    }
+}
+
+// Turns every @Preview into a screenshot test. Record and verify with the fDroidDebug variant.
+roborazzi {
+    outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
+    generateComposePreviewRobolectricTests {
+        enable.set(true)
+        includePrivatePreviews.set(true)
+        packages.set(listOf("com.arupakaman.rutodesu"))
+        robolectricConfig.set(mapOf("sdk" to "[36]", "qualifiers" to "RobolectricDeviceQualifiers.Pixel7"))
     }
 }
 
@@ -118,13 +134,28 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.recyclerview)
-    implementation(libs.material)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.kotlinx.serialization.core)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.compose.preview.scanner.support)
+    testImplementation(libs.composable.preview.scanner)
 
     "adsGPlayImplementation"(platform(libs.firebase.bom))
     "adsGPlayImplementation"(libs.firebase.crashlytics)
