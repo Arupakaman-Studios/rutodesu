@@ -29,7 +29,6 @@ import com.arupakaman.rutodesu.uiModules.navigation.DrawerItem
 import com.arupakaman.rutodesu.uiModules.navigation.SideDrawerLayout
 import com.arupakaman.rutodesu.uiModules.navigation.SideDrawerState
 import com.arupakaman.rutodesu.uiModules.theme.RutodesuTheme
-import com.arupakaman.rutodesu.utils.AppReviewUtil
 import com.arupakaman.rutodesu.utils.toast
 import kotlinx.coroutines.launch
 
@@ -48,7 +47,7 @@ fun RutodesuScaffold(home: @Composable () -> Unit, settings: @Composable () -> U
         if (destination != Destination.Home) backStack.add(destination)
     }
 
-    fun rate() = AppReviewUtil.askForReview(activity)
+    fun rate() = activity.openAppInStore()
     fun openProVersion() = activity.openAppInStore(activity.getString(R.string.pro_package_name))
 
     fun screenItem(label: Int, destination: Destination) =

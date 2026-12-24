@@ -173,11 +173,9 @@ dependencies {
     "adsGPlayImplementation"(platform(libs.firebase.bom))
     "adsGPlayImplementation"(libs.firebase.crashlytics)
     "adsGPlayImplementation"(libs.play.services.ads)
-    "adsGPlayImplementation"(libs.play.review)
 
     "proGPlayImplementation"(platform(libs.firebase.bom))
     "proGPlayImplementation"(libs.firebase.crashlytics)
-    "proGPlayImplementation"(libs.play.review)
 }
 
 // Keep every Firebase step out of the F-Droid build, even when google-services.json is present.
