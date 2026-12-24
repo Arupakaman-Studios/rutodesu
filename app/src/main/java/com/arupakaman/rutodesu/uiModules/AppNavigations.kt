@@ -33,7 +33,7 @@ fun Context.openShareAppIntent(){
             shareIntent.type = "text/plain"
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
             var shareMessage = "\n${getString(R.string.msg_share_rutodesu)}"
-            shareMessage = "$shareMessage https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
+            shareMessage = "$shareMessage ${BuildConfig.STORE_URL}${BuildConfig.APPLICATION_ID}"
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
             startActivity(Intent.createChooser(shareIntent, getString(R.string.title_share_via)))
         }
@@ -43,17 +43,14 @@ fun Context.openShareAppIntent(){
     }
 }
 
-fun Context.openAppInPlayStore(id: String){
-    val optionalIntent =  Intent(
-        Intent.ACTION_VIEW,
-        Uri.parse("https://play.google.com/store/apps/details?id=$id")
-    )
-    kotlin.runCatching {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$id"))
-        if (intent.resolveActivity(packageManager) != null) startActivity(intent)
-        else startActivity(optionalIntent)
+/** Opens [id] in the store this build came from: Google Play or F-Droid. */
+fun Context.openAppInStore(id: String = BuildConfig.APPLICATION_ID) {
+    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.STORE_URL + id))
+    runCatching {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$id")))
+    }.recoverCatching {
+        startActivity(webIntent)
     }.onFailure {
-        it.reportExceptionToCrashlytics("openAppInPlayStore Exc")
-        startActivity(optionalIntent)
+        it.reportExceptionToCrashlytics("openAppInStore")
     }
 }

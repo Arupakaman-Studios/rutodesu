@@ -3,7 +3,7 @@ package com.arupakaman.rutodesu.utils
 import android.app.Activity
 import android.util.Log
 import com.arupakaman.rutodesu.BuildConfig
-import com.arupakaman.rutodesu.uiModules.openAppInPlayStore
+import com.arupakaman.rutodesu.uiModules.openAppInStore
 import com.google.android.play.core.review.ReviewManagerFactory
 
 object AppReviewUtil {
@@ -20,10 +20,10 @@ object AppReviewUtil {
                     flow.addOnCompleteListener {
                         Log.d("AppReviewUtil", "CompleteListener -> ${it.isSuccessful} ${it.exception}")
                         if (!it.isSuccessful)
-                            mActivity.openAppInPlayStore(BuildConfig.APPLICATION_ID)
+                            mActivity.openAppInStore()
                     }
                 }.onFailure {
-                    mActivity.openAppInPlayStore(BuildConfig.APPLICATION_ID)
+                    mActivity.openAppInStore()
                 }
             }
         }
