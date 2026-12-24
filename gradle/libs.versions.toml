@@ -1,0 +1,42 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+googleServices = "4.6.0"
+crashlyticsPlugin = "3.0.8"
+
+coreKtx = "1.3.2"
+appcompat = "1.2.0"
+material = "1.3.0"
+constraintlayout = "2.1.0-beta01"
+recyclerview = "1.2.0-rc01"
+multidex = "2.0.1"
+firebaseBom = "26.5.0"
+playCore = "1.10.0"
+
+junit = "4.13.2"
+mockito = "5.25.0"
+
+[libraries]
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+androidx-multidex = { group = "androidx.multidex", name = "multidex", version.ref = "multidex" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-crashlytics-ktx = { group = "com.google.firebase", name = "firebase-crashlytics-ktx" }
+firebase-ads = { group = "com.google.firebase", name = "firebase-ads" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
+play-core = { group = "com.google.android.play", name = "core", version.ref = "playCore" }
+
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlyticsPlugin" }

@@ -90,7 +90,7 @@ class ActivityHome : BaseAppCompatActivity() {
                     tvMoreInfo.isVisible = BuildConfig.isAdsOn
                     btnCheckHome.text = getString(R.string.action_check_again)
                     btnCheckHome{
-                        setBackgroundColor(getColorAttrCompat(R.attr.colorPrimary))
+                        setBackgroundColor(getColorAttrCompat(androidx.appcompat.R.attr.colorPrimary))
                         setTextColor(getColorAttrCompat(R.attr.colorTextMain))
                         strokeColor = ColorStateList.valueOf(getColorAttrCompat(R.attr.colorTextMain))
                         setStrokeWidthResource(R.dimen.btn_stroke_width)

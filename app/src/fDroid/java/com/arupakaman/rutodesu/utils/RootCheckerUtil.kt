@@ -163,7 +163,7 @@ class RootCheckerUtil(private val mContext: Context) {
                 process = Runtime.getRuntime().exec(arrayOf("su", "-c", "id"))
                 val input = BufferedReader(InputStreamReader(process?.inputStream))
                 val output = input.readLine()
-                if (output != null && output.toLowerCase().contains("uid=0"))
+                if (output != null && output.lowercase().contains("uid=0"))
                     return true
             } catch (e: Exception) {
                 Log.e(TAG, "isRootGiven $e")
