@@ -22,4 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Rutodesu"
 
-include(":app", ":rootbeerlib")
+include(":app")

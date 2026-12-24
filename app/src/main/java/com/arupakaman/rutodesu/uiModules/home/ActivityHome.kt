@@ -2,14 +2,18 @@ package com.arupakaman.rutodesu.uiModules.home
 
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.util.Log
 import androidx.core.view.isVisible
-import androidx.core.widget.TextViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.lifecycleScope
 import com.arupakaman.rutodesu.BuildConfig
 import com.arupakaman.rutodesu.R
 import com.arupakaman.rutodesu.databinding.ActivityHomeBinding
+import com.arupakaman.rutodesu.root.AndroidRootProbe
+import com.arupakaman.rutodesu.root.RootChecker
+import com.arupakaman.rutodesu.root.RootReport
+import com.arupakaman.rutodesu.root.deviceRow
+import com.arupakaman.rutodesu.root.reportRows
 import com.arupakaman.rutodesu.uiModules.about.FragmentAbout
 import com.arupakaman.rutodesu.uiModules.base.BaseAppCompatActivity
 import com.arupakaman.rutodesu.uiModules.openAppInStore
@@ -17,6 +21,9 @@ import com.arupakaman.rutodesu.uiModules.openContactMail
 import com.arupakaman.rutodesu.uiModules.openShareAppIntent
 import com.arupakaman.rutodesu.uiModules.settings.FragmentSettings
 import com.arupakaman.rutodesu.utils.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ActivityHome : BaseAppCompatActivity() {
 
@@ -30,7 +37,7 @@ class ActivityHome : BaseAppCompatActivity() {
     private lateinit var mAdapterDrawer: AdapterHomeDrawer
     private lateinit var mAdapterTestInfo: AdapterTestInfo
 
-    private lateinit var mRootChecker: RootCheckerUtil
+    private val mRootChecker by lazy { RootChecker(AndroidRootProbe(applicationContext)) }
     private lateinit var mAdsUtil: AdsUtil
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,7 +45,6 @@ class ActivityHome : BaseAppCompatActivity() {
         setContentView(mBinding.root)
         mBinding{
 
-            mRootChecker = RootCheckerUtil(applicationContext)
             mAdsUtil = AdsUtil(this@ActivityHome)
 
             mAdapterDrawer = AdapterHomeDrawer(ArrayList(resources.getStringArray(R.array.arr_home_drawer)
@@ -69,15 +75,14 @@ class ActivityHome : BaseAppCompatActivity() {
                 mAdapterTestInfo = AdapterTestInfo()
                 rvTestInfo.adapter = mAdapterTestInfo
 
-                mAdapterTestInfo.submit(mRootChecker.getDeviceNamePair())
+                mAdapterTestInfo.submit(listOf(deviceRow(this@ActivityHome)))
                 tvResultValue.text = getString(R.string.title_unchecked)
                 tvMoreInfo.isVisible = false
                 tvMoreInfo.isUnderlined = true
 
-                fun checkRoot(){
-                    progressTest.isVisible = true
+                fun showReport(report: RootReport){
                     tvResultValue {
-                        if (mRootChecker.isRooted) {
+                        if (report.isRooted) {
                             text = getString(R.string.title_rooted)
                             setTextColor(getColorCompat(R.color.colorGreen))
                         } else {
@@ -85,8 +90,7 @@ class ActivityHome : BaseAppCompatActivity() {
                             setTextColor(getColorCompat(R.color.colorReiRed))
                         }
                     }
-                    mAdapterTestInfo.submit(mRootChecker.getTestInfo())
-                    progressTest.isVisible = false
+                    mAdapterTestInfo.submit(reportRows(this@ActivityHome, report))
                     tvMoreInfo.isVisible = BuildConfig.isAdsOn
                     btnCheckHome.text = getString(R.string.action_check_again)
                     btnCheckHome{
@@ -96,18 +100,27 @@ class ActivityHome : BaseAppCompatActivity() {
                         setStrokeWidthResource(R.dimen.btn_stroke_width)
                     }
                 }
+                fun checkRoot(){
+                    btnCheckHome.isEnabled = false
+                    progressTest.isVisible = true
+                    lifecycleScope.launch {
+                        val report = withContext(Dispatchers.IO) { mRootChecker.check() }
+                        progressTest.isVisible = false
+                        btnCheckHome.isEnabled = true
+                        showReport(report)
+                    }
+                }
                 btnCheckHome.setSafeOnClickListener {
+                    // The check always runs. An ad that loads slowly or fails must never replace it.
+                    checkRoot()
                     if (BuildConfig.isAdsOn){
                         val count = mPrefs.checkRootCount
-                        if (count == 3) {
+                        if (count >= 3) {
                             mAdsUtil.showInterstitialAd(getString(R.string.key_ad_mob_interstitial_id)) {
                                 mPrefs.checkRootCount = 0
                             }
-                        }else {
-                            mPrefs.checkRootCount = count + 1
-                            checkRoot()
-                        }
-                    }else checkRoot()
+                        } else mPrefs.checkRootCount = count + 1
+                    }
                 }
 
                 tvMoreInfo.setSafeOnClickListener {
