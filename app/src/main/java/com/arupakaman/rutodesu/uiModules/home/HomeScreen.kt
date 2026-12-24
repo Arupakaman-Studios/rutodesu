@@ -1,5 +1,6 @@
 package com.arupakaman.rutodesu.uiModules.home
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -61,8 +62,11 @@ import com.arupakaman.rutodesu.uiModules.theme.TextStyles
 /** What the check found, or that it has not run yet. */
 enum class Verdict { UNCHECKED, ROOTED, NOT_ROOTED }
 
+/** An underlined link beside the "information" title. */
+data class InfoAction(@StringRes val label: Int, val onClick: () -> Unit)
+
 /**
- * @param onMoreInfo opens the pro version. Null when there is nothing more to offer.
+ * @param actions shown once a check has finished.
  * @param banner ad shown over the bottom of the artwork; empty in ad-free versions.
  */
 @Composable
@@ -71,7 +75,7 @@ fun HomeScreen(
     isChecking: Boolean,
     rows: List<InfoRow>,
     onCheck: () -> Unit,
-    onMoreInfo: (() -> Unit)?,
+    actions: List<InfoAction>,
     modifier: Modifier = Modifier,
     banner: @Composable () -> Unit = {}
 ) {
@@ -80,7 +84,7 @@ fun HomeScreen(
             Row(Modifier.widthIn(max = 1100.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 Artwork(Modifier.weight(1f).fillMaxHeight(), banner)
                 Column(Modifier.weight(1f)) {
-                    Results(verdict, rows, onMoreInfo, Modifier.weight(1f))
+                    Results(verdict, rows, actions, Modifier.weight(1f))
                     CheckButton(isChecked = verdict != Verdict.UNCHECKED, isChecking, onCheck)
                 }
             }
@@ -111,7 +115,7 @@ fun HomeScreen(
                     banner
                 )
                 Spacer(Modifier.height(10.dp))
-                Results(verdict, rows, onMoreInfo, Modifier.weight(1f))
+                Results(verdict, rows, actions, Modifier.weight(1f))
                 CheckButton(isChecked = verdict != Verdict.UNCHECKED, isChecking, onCheck)
             }
         }
@@ -135,7 +139,7 @@ private fun Artwork(modifier: Modifier, banner: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Results(verdict: Verdict, rows: List<InfoRow>, onMoreInfo: (() -> Unit)?, modifier: Modifier = Modifier) {
+private fun Results(verdict: Verdict, rows: List<InfoRow>, actions: List<InfoAction>, modifier: Modifier = Modifier) {
     val palette = RutodesuTheme.palette
     Column(modifier) {
         SectionTitle(stringResource(R.string.title_result))
@@ -152,14 +156,16 @@ private fun Results(verdict: Verdict, rows: List<InfoRow>, onMoreInfo: (() -> Un
         )
         Spacer(Modifier.height(20.dp))
         SectionTitle(stringResource(R.string.title_information)) {
-            if (onMoreInfo != null && verdict != Verdict.UNCHECKED) {
-                Text(
-                    text = stringResource(R.string.title_get_more_info),
-                    style = TextStyles.body,
-                    color = palette.text,
-                    textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable(role = Role.Button, onClick = onMoreInfo)
-                )
+            if (verdict != Verdict.UNCHECKED) {
+                actions.forEach { (label, onClick) ->
+                    Text(
+                        text = stringResource(label),
+                        style = TextStyles.body,
+                        color = palette.text,
+                        textDecoration = TextDecoration.Underline,
+                        modifier = Modifier.clickable(role = Role.Button, onClick = onClick).padding(start = 15.dp)
+                    )
+                }
             }
         }
         LazyColumn(

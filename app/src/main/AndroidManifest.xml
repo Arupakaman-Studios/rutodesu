@@ -4,6 +4,10 @@
     <!-- Apps the root check looks for. Keep in sync with KnownPackages.kt. -->
     <queries>
         <package android:name="de.robv.android.xposed.installer" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="com.rifsxd.ksunext" />
+        <package android:name="com.sukisu.ultra" />
+        <package android:name="me.bmax.apatch" />
         <package android:name="com.topjohnwu.magisk" />
         <package android:name="eu.chainfire.supersu" />
         <package android:name="com.noshufou.android.su" />

@@ -10,7 +10,12 @@ object KnownPackages {
 
     const val XPOSED = "de.robv.android.xposed.installer"
 
-    val rootManagers = listOf(
+    /** KernelSU and its forks KernelSU Next and SukiSU Ultra. */
+    val kernelSu = listOf("me.weishu.kernelsu", "com.rifsxd.ksunext", "com.sukisu.ultra")
+
+    const val APATCH = "me.bmax.apatch"
+
+    val rootManagers = kernelSu + APATCH + listOf(
         "com.topjohnwu.magisk",
         "eu.chainfire.supersu",
         "com.noshufou.android.su",

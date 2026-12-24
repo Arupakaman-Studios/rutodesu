@@ -49,4 +49,20 @@
     <string name="cont_desc_ruto_art_home">アート画像</string>
     <string name="cont_desc_drawer_icon">メニュー</string>
     <string name="msg_home_back_press_again_to_exit">もう一度押すと終了します</string>
+
+    <string name="title_bootloader_state">ブートローダーの状態</string>
+    <string name="title_verified_boot">確認付きブート</string>
+    <string name="title_key_attestation">キー構成証明</string>
+    <string name="msg_locked">ロック済み</string>
+    <string name="msg_unlocked">ロック解除済み</string>
+    <string name="msg_boot_verified">検証済み</string>
+    <string name="msg_boot_custom_key">カスタムキー</string>
+    <string name="msg_boot_not_verified">未検証</string>
+    <string name="msg_boot_failed">失敗</string>
+    <string name="msg_attestation_software">ソフトウェアのみ</string>
+    <string name="msg_attestation_tee">ハードウェア（TEE）</string>
+    <string name="msg_attestation_strongbox">ハードウェア（StrongBox）</string>
+    <string name="msg_attestation_unsupported">非対応</string>
+    <string name="action_copy">コピー</string>
+    <string name="msg_report_copied">レポートをコピーしました</string>
 </resources>

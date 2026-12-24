@@ -103,4 +103,22 @@
     <string name="msg_home_back_press_again_to_exit">press back again to exit</string>
 
 
+
+    <string name="title_kernelsu" translatable="false">KernelSU</string>
+    <string name="title_apatch" translatable="false">APatch</string>
+    <string name="title_bootloader_state">bootloader state</string>
+    <string name="title_verified_boot">verified boot</string>
+    <string name="title_key_attestation">key attestation</string>
+    <string name="msg_locked">locked</string>
+    <string name="msg_unlocked">unlocked</string>
+    <string name="msg_boot_verified">verified</string>
+    <string name="msg_boot_custom_key">custom key</string>
+    <string name="msg_boot_not_verified">not verified</string>
+    <string name="msg_boot_failed">failed</string>
+    <string name="msg_attestation_software">software only</string>
+    <string name="msg_attestation_tee">hardware (TEE)</string>
+    <string name="msg_attestation_strongbox">hardware (StrongBox)</string>
+    <string name="msg_attestation_unsupported">not supported</string>
+    <string name="action_copy">copy</string>
+    <string name="msg_report_copied">report copied</string>
 </resources>

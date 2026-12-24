@@ -6,6 +6,8 @@ enum class RootSignal {
     MAGISK_BINARY,
     ROOT_GRANTED,
     ROOT_MANAGER_APP,
+    /** The kernel names itself after a root tool. */
+    ROOT_KERNEL,
     TEST_KEYS,
     WRITABLE_SYSTEM_PATH,
     DANGEROUS_PROPERTY
@@ -23,7 +25,10 @@ data class RootReport(
     val rootManagerApps: List<String>,
     val rootCloakingApps: List<String>,
     val potentiallyUnwantedApps: List<String>,
-    val isXposedInstalled: Boolean
+    val isXposedInstalled: Boolean,
+    val hasKernelSu: Boolean,
+    val hasAPatch: Boolean,
+    val bootState: BootState?
 ) {
     val isRooted: Boolean get() = signals.isNotEmpty()
 }

@@ -9,12 +9,16 @@ class RootChecker(private val probe: RootProbe) {
         val hasSu = suPath != null || probe.nativeFindsAny(directories.map { it + "su" })
         val magiskPath = findBinary("magisk", directories)
         val rootManagers = KnownPackages.rootManagers.filter(probe::isInstalled)
+        val kernel = probe.kernelVersion.orEmpty()
+        val isKernelSu = KERNEL_SU.containsMatchIn(kernel)
+        val isAPatch = kernel.contains("apatch", ignoreCase = true)
         val properties = probe.systemProperties()
 
         val signals = buildSet {
             if (hasSu) add(RootSignal.SU_BINARY)
             if (magiskPath != null) add(RootSignal.MAGISK_BINARY)
             if (rootManagers.isNotEmpty()) add(RootSignal.ROOT_MANAGER_APP)
+            if (isKernelSu || isAPatch) add(RootSignal.ROOT_KERNEL)
             if (probe.buildTags.orEmpty().contains("test-keys")) add(RootSignal.TEST_KEYS)
             if (probe.mounts().any(::isWritableSystemMount)) add(RootSignal.WRITABLE_SYSTEM_PATH)
             if (DANGEROUS_PROPERTIES.any { (name, value) -> properties[name] == value }) {
@@ -32,7 +36,10 @@ class RootChecker(private val probe: RootProbe) {
             rootManagerApps = rootManagers,
             rootCloakingApps = KnownPackages.rootCloakers.filter(probe::isInstalled),
             potentiallyUnwantedApps = KnownPackages.potentiallyUnwanted.filter(probe::isInstalled),
-            isXposedInstalled = probe.isInstalled(KnownPackages.XPOSED)
+            isXposedInstalled = probe.isInstalled(KnownPackages.XPOSED),
+            hasKernelSu = isKernelSu || rootManagers.any { it in KnownPackages.kernelSu },
+            hasAPatch = isAPatch || KnownPackages.APATCH in rootManagers,
+            bootState = probe.bootState()
         )
     }
 
@@ -60,6 +67,7 @@ class RootChecker(private val probe: RootProbe) {
         val READ_ONLY_PATHS = setOf(
             "/system", "/system/bin", "/system/sbin", "/system/xbin", "/vendor/bin", "/sbin", "/etc"
         )
+        val KERNEL_SU = Regex("kernelsu|sukisu|[-_.]ksu", RegexOption.IGNORE_CASE)
         val DANGEROUS_PROPERTIES = mapOf("ro.debuggable" to "1", "ro.secure" to "0")
     }
 }

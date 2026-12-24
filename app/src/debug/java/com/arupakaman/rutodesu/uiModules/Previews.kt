@@ -10,6 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.arupakaman.rutodesu.R
 import com.arupakaman.rutodesu.uiModules.about.AboutScreen
 import com.arupakaman.rutodesu.uiModules.home.HomeScreen
+import com.arupakaman.rutodesu.uiModules.home.InfoAction
 import com.arupakaman.rutodesu.uiModules.home.Verdict
 import com.arupakaman.rutodesu.uiModules.navigation.DrawerItem
 import com.arupakaman.rutodesu.uiModules.navigation.SideDrawerLayout
@@ -50,7 +51,12 @@ private fun PreviewHome(mode: ThemeMode, verdict: Verdict, isDrawerOpen: Boolean
             isChecking = false,
             rows = if (verdict == Verdict.UNCHECKED) sampleRows.take(1) else sampleRows,
             onCheck = {},
-            onMoreInfo = if (moreInfo) ({}) else null
+            actions =
+                if (moreInfo) {
+                    listOf(InfoAction(R.string.title_get_more_info) {})
+                } else {
+                    listOf(InfoAction(R.string.action_copy) {}, InfoAction(R.string.title_share) {})
+                }
         )
     }
 
