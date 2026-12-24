@@ -114,13 +114,16 @@ android {
 }
 
 dependencies {
-    implementation(project(":rootbeerlib"))
-
+    implementation(libs.rootbeer)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
     implementation(libs.material)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.kotlinx.coroutines.android)
+
+    testImplementation(libs.junit)
 
     "adsGPlayImplementation"(platform(libs.firebase.bom))
     "adsGPlayImplementation"(libs.firebase.crashlytics)
