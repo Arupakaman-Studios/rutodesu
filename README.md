@@ -26,10 +26,24 @@ We hope this app serves you well.
 
 Special Thanks to [rootbeer](https://github.com/scottyab/rootbeer).
 
+The artwork on the home screen is a crop of *Italian Girl with Flowers* (1886) by Joaquín Sorolla (1863–1923), which is in the public domain.
+
 rutodesu is developed by Arupakaman Studios.
 Arupakaman Studios is a group of independent developers working on various applications and services.
 
 You can send us your feedback and app suggestions via email.
+
+## Building
+
+Open the project in Android Studio, or run `./gradlew assembleFDroidDebug`. No keys or extra files are needed for debug builds.
+
+| Flavour | Ads | Report | Google libraries |
+|---|---|---|---|
+| `adsGPlay` | Yes | Short | AdMob, Crashlytics |
+| `proGPlay` | No | Full | Crashlytics |
+| `fDroid` | No | Full | None |
+
+See the [release guide](docs/RELEASE.md) for publishing.
 
 ## Contact Us
 

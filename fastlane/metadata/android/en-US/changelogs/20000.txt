@@ -1,0 +1,5 @@
+* Rebuilt for current Android versions, with landscape and tablet layouts
+* More reliable root check, now including KernelSU and APatch
+* Bootloader state and verified boot
+* Copy or share the report
+* Better Japanese, and language support in the system settings

@@ -8,18 +8,27 @@ If you choose to use our Service, then you agree to the collection and use of in
 
 The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which are accessible at Rutodesu unless otherwise defined in this Privacy Policy.
 
+**What the app checks**
+
+The root check runs on your device. Its results are not sent to us or anyone else. They only leave your device if you copy or share the report yourself.
+
+The version from F-Droid contains no ads, analytics or crash reporting, and collects no data. The rest of this policy is about the versions from Google Play.
+
 **Information Collection and Use**
 
-For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information, including but not limited to Analytics. The information that we request will be retained by us and used as described in this privacy policy.
+For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information, such as crash reports and device identifiers. The information that we request will be retained by us and used as described in this privacy policy.
 
 The app does use third-party services that may collect information used to identify you.
 
 Link to the privacy policy of third-party service providers used by the app
 
 *   [Google Play Services](https://www.google.com/policies/privacy/)
-*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en)
-*   [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
+*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en) (free version only)
 *   [Firebase Crashlytics](https://firebase.google.com/support/privacy/)
+
+**Ads**
+
+The free version shows ads from AdMob, which may use your device's advertising ID. Where the law requires it, the app asks for your consent first, and you can change your choice in the app under settings, "privacy choices". The pro version has no ads.
 
 **Log Data**
 
@@ -58,7 +67,7 @@ These Services do not address anyone under the age of 13. We do not knowingly co
 
 We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
 
-This policy is effective as of 2021-03-04
+This policy is effective as of 2026-12-24
 
 **Contact Us**
 
