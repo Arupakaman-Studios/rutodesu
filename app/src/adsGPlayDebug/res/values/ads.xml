@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google's public sample ids. Clicking real ads while testing can get an AdMob account suspended. -->
+<resources>
+    <string name="key_ad_mob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="key_ad_mob_banner_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="key_ad_mob_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+</resources>

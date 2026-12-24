@@ -91,7 +91,7 @@ class ActivityHome : AppCompatActivity() {
             } else {
                 null
             },
-            banner = { BannerAd() }
+            banner = { BannerAd(ads) }
         )
     }
 
@@ -107,7 +107,8 @@ class ActivityHome : AppCompatActivity() {
             onThemeSelect = settingsViewModel::setThemeMode,
             languages = languages.values.toList(),
             selectedLanguage = languages.keys.indexOf(AppLanguage.current()),
-            onLanguageSelect = { languages.keys.elementAt(it).apply() }
+            onLanguageSelect = { languages.keys.elementAt(it).apply() },
+            onPrivacyChoices = if (ads.isPrivacyChoiceRequired) ads::showPrivacyChoices else null
         )
     }
 }
