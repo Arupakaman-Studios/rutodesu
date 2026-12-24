@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">rutodesu</string>
     <string name="title_rutodesu_pro" translatable="false">rutodesu pro</string>
 
-    <string name="default_notification_channel_id" translatable="false">Rutodesu_Notification_Channel_ID</string>
     <string name="key_ad_mob_app_id" translatable="false">ca-app-pub-7574266774319612~3495644221</string>
     <string name="key_ad_mob_banner_id" translatable="false">ca-app-pub-7574266774319612/7969590754</string>
     <string name="key_ad_mob_interstitial_id" translatable="false">ca-app-pub-7574266774319612/9793792409</string>

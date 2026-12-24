@@ -25,8 +25,6 @@ android {
         targetSdk = 30
         versionCode = 1
         versionName = "1.0.0"
-
-        multiDexEnabled = true
     }
 
     signingConfigs {
@@ -94,17 +92,14 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
-    implementation(libs.androidx.multidex)
     implementation(libs.material)
 
     "adsGPlayImplementation"(platform(libs.firebase.bom))
-    "adsGPlayImplementation"(libs.firebase.crashlytics.ktx)
-    "adsGPlayImplementation"(libs.firebase.ads)
-    "adsGPlayImplementation"(libs.firebase.messaging)
-    "adsGPlayImplementation"(libs.play.core)
+    "adsGPlayImplementation"(libs.firebase.crashlytics)
+    "adsGPlayImplementation"(libs.play.services.ads)
+    "adsGPlayImplementation"(libs.play.review)
 
     "proGPlayImplementation"(platform(libs.firebase.bom))
-    "proGPlayImplementation"(libs.firebase.crashlytics.ktx)
-    "proGPlayImplementation"(libs.firebase.messaging)
-    "proGPlayImplementation"(libs.play.core)
+    "proGPlayImplementation"(libs.firebase.crashlytics)
+    "proGPlayImplementation"(libs.play.review)
 }
