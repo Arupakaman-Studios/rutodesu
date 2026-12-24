@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer. Only the user's settings are backed up or moved to a new device. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="RutodesuSharedPrefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="RutodesuSharedPrefs.xml" />
+    </device-transfer>
+</data-extraction-rules>

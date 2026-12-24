@@ -1,9 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.Rutodesu.BaseTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?colorPrimary</item>
-        <item name="android:navigationBarColor">?colorPrimary</item>
 
         <!-- active thumb & track color (30% transparency) -->
         <item name="colorControlActivated">@color/colorReiRed</item>
@@ -28,9 +25,6 @@
         <item name="colorPrimary">@color/colorWhite</item>
         <item name="colorPrimaryVariant">@color/colorLightX</item>
         <item name="colorOnPrimary">@color/colorWhite</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
         <!-- Customize your theme here. -->
 
         <!-- Customize your theme here. -->
@@ -49,9 +43,6 @@
         <item name="colorPrimary">@color/colorLightVar</item>
         <item name="colorPrimaryVariant">@color/colorLightX</item>
         <item name="colorOnPrimary">@color/colorLightVar</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
         <!-- Customize your theme here. -->
 
         <!-- Customize your theme here. -->
@@ -70,9 +61,6 @@
         <item name="colorPrimary">@color/colorLight</item>
         <item name="colorPrimaryVariant">@color/colorRei</item>
         <item name="colorOnPrimary">@color/colorLight</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
         <!-- Customize your theme here. -->
 
         <!-- Customize your theme here. -->
@@ -86,5 +74,10 @@
         <item name="colorButtonTint">@color/colorRei</item>
     </style>
 
+    <style name="Theme.Rutodesu.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/colorBlack</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Rutodesu</item>
+    </style>
 
 </resources>
