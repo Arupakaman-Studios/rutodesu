@@ -12,7 +12,7 @@ import com.arupakaman.rutodesu.R
 import com.arupakaman.rutodesu.databinding.ActivityHomeBinding
 import com.arupakaman.rutodesu.uiModules.about.FragmentAbout
 import com.arupakaman.rutodesu.uiModules.base.BaseAppCompatActivity
-import com.arupakaman.rutodesu.uiModules.openAppInPlayStore
+import com.arupakaman.rutodesu.uiModules.openAppInStore
 import com.arupakaman.rutodesu.uiModules.openContactMail
 import com.arupakaman.rutodesu.uiModules.openShareAppIntent
 import com.arupakaman.rutodesu.uiModules.settings.FragmentSettings
@@ -111,7 +111,7 @@ class ActivityHome : BaseAppCompatActivity() {
                 }
 
                 tvMoreInfo.setSafeOnClickListener {
-                    openAppInPlayStore(getString(R.string.pro_package_name))
+                    openAppInStore(getString(R.string.pro_package_name))
                 }
 
                 mAdsUtil.loadBannerAd(includeAd.adView)
@@ -166,7 +166,7 @@ class ActivityHome : BaseAppCompatActivity() {
             3 -> openContactMail()
             4 -> openShareAppIntent()
             5 -> AppReviewUtil.askForReview(this)
-            6 -> openAppInPlayStore(getString(R.string.pro_package_name))
+            6 -> openAppInStore(getString(R.string.pro_package_name))
         }
     }
 

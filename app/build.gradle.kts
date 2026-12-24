@@ -2,8 +2,16 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.google.services)
-    alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.firebase.crashlytics) apply false
+}
+
+// The Firebase plugins are only applied when google-services.json is present. The F-Droid
+// build server and CI don't have that file, and the fDroid flavour never uses Firebase.
+val hasFirebaseConfig = file("google-services.json").exists()
+if (hasFirebaseConfig) {
+    pluginManager.apply(libs.plugins.google.services.get().pluginId)
+    pluginManager.apply(libs.plugins.firebase.crashlytics.get().pluginId)
 }
 
 // Release signing is only configured when secure.properties exists, so debug builds
@@ -56,22 +64,42 @@ android {
         create("adsGPlay") {
             dimension = "variant"
             manifestPlaceholders["appLabel"] = "rutodesu"
-            buildConfigField("boolean", "isFDroid", "false")
+            buildConfigField("String", "STORE_URL", "\"https://play.google.com/store/apps/details?id=\"")
             buildConfigField("boolean", "isAdsOn", "true")
         }
         create("proGPlay") {
             dimension = "variant"
             applicationId = "com.arupakaman.rutodesu.pro"
             manifestPlaceholders["appLabel"] = "rutodesu pro"
-            buildConfigField("boolean", "isFDroid", "false")
+            buildConfigField("String", "STORE_URL", "\"https://play.google.com/store/apps/details?id=\"")
             buildConfigField("boolean", "isAdsOn", "false")
         }
         create("fDroid") {
             dimension = "variant"
             manifestPlaceholders["appLabel"] = "rutodesu"
-            buildConfigField("boolean", "isFDroid", "true")
+            buildConfigField("String", "STORE_URL", "\"https://f-droid.org/packages/\"")
             buildConfigField("boolean", "isAdsOn", "false")
         }
+    }
+
+    // Code shared by two of the three flavours:
+    // gplay = Google Play services, adFree = no ads, full = the detailed root report.
+    sourceSets {
+        named("adsGPlay") { kotlin.directories.add("src/gplay/java") }
+        named("proGPlay") {
+            kotlin.directories.addAll(listOf("src/gplay/java", "src/adFree/java", "src/full/java"))
+            res.directories.add("src/adFree/res")
+        }
+        named("fDroid") {
+            kotlin.directories.addAll(listOf("src/adFree/java", "src/full/java"))
+            res.directories.add("src/adFree/res")
+        }
+    }
+
+    // F-Droid rejects APKs carrying this block, which is encrypted for Google Play.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
     }
 
     compileOptions {
@@ -102,4 +130,22 @@ dependencies {
     "proGPlayImplementation"(platform(libs.firebase.bom))
     "proGPlayImplementation"(libs.firebase.crashlytics)
     "proGPlayImplementation"(libs.play.review)
+}
+
+// Keep every Firebase step out of the F-Droid build, even when google-services.json is present.
+tasks.configureEach {
+    val isFirebaseTask = name.contains("GoogleServices") || name.contains("Crashlytics")
+    if (isFirebaseTask && name.contains("FDroid")) enabled = false
+}
+
+// A Play release without Firebase config would ship without crash reporting, so stop it early.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        if (!hasFirebaseConfig && variant.flavorName != "fDroid") {
+            val variantName = variant.name
+            tasks.matching { it.name == "pre${variantName.replaceFirstChar(Char::uppercase)}Build" }.configureEach {
+                doFirst { throw GradleException("$variantName needs app/google-services.json") }
+            }
+        }
+    }
 }
