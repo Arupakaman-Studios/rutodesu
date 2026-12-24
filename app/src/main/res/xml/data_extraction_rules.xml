@@ -2,9 +2,11 @@
 <!-- Android 12 and newer. Only the user's settings are backed up or moved to a new device. -->
 <data-extraction-rules>
     <cloud-backup>
+        <include domain="file" path="datastore/settings.preferences_pb" />
         <include domain="sharedpref" path="RutodesuSharedPrefs.xml" />
     </cloud-backup>
     <device-transfer>
+        <include domain="file" path="datastore/settings.preferences_pb" />
         <include domain="sharedpref" path="RutodesuSharedPrefs.xml" />
     </device-transfer>
 </data-extraction-rules>

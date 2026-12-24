@@ -59,8 +59,8 @@ private fun PreviewSettings(mode: ThemeMode) = PreviewFrame(mode) {
     SettingsScreen(
         themeMode = mode,
         onThemeSelect = {},
-        languages = listOf("English", "日本語"),
-        selectedLanguage = 0,
+        languages = listOf("system", "English", "日本語"),
+        selectedLanguage = 1,
         onLanguageSelect = {}
     )
 }

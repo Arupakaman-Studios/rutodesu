@@ -1,6 +1,5 @@
 package com.arupakaman.rutodesu.uiModules.home
 
-import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -11,54 +10,46 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.arupakaman.rutodesu.BuildConfig
 import com.arupakaman.rutodesu.R
 import com.arupakaman.rutodesu.ads.Ads
 import com.arupakaman.rutodesu.ads.BannerAd
-import com.arupakaman.rutodesu.data.RutodesuSharedPrefs
+import com.arupakaman.rutodesu.data.AppLanguage
 import com.arupakaman.rutodesu.root.deviceRow
 import com.arupakaman.rutodesu.root.reportRows
 import com.arupakaman.rutodesu.uiModules.RutodesuScaffold
 import com.arupakaman.rutodesu.uiModules.openAppInStore
 import com.arupakaman.rutodesu.uiModules.settings.SettingsScreen
+import com.arupakaman.rutodesu.uiModules.settings.SettingsViewModel
 import com.arupakaman.rutodesu.uiModules.theme.RutodesuTheme
 import com.arupakaman.rutodesu.uiModules.theme.ThemeMode
-import com.arupakaman.rutodesu.utils.LocaleHelper
 
 /** The app's only activity. Home screen shortcuts point at this class name, so don't move or rename it. */
 class ActivityHome : AppCompatActivity() {
 
     private val viewModel: HomeViewModel by viewModels { HomeViewModel.factory(this) }
-    private val prefs by lazy(LazyThreadSafetyMode.NONE) { RutodesuSharedPrefs.getInstance(applicationContext) }
+    private val settingsViewModel: SettingsViewModel by viewModels { SettingsViewModel.factory(this) }
     private val ads by lazy(LazyThreadSafetyMode.NONE) { Ads(this) }
 
-    override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(LocaleHelper.onAttach(newBase))
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        // Keeps the splash screen until the saved theme is known, so the wrong theme never flashes.
+        installSplashScreen().setKeepOnScreenCondition { settingsViewModel.themeMode.value == null }
         super.onCreate(savedInstanceState)
+        AppLanguage.migrateFromV1(this)
         enableEdgeToEdge()
         ads.initialize()
         setContent {
-            var themeMode by remember { mutableStateOf(ThemeMode.fromId(prefs.selectedThemeMode)) }
+            val savedTheme by settingsViewModel.themeMode.collectAsStateWithLifecycle()
+            val themeMode = savedTheme ?: return@setContent
             RutodesuTheme(themeMode) {
                 SystemBars()
                 RutodesuScaffold(
                     home = { Home() },
-                    settings = {
-                        Settings(themeMode) {
-                            prefs.selectedThemeMode = it.id
-                            themeMode = it
-                        }
-                    }
+                    settings = { Settings(themeMode) }
                 )
             }
         }
@@ -105,17 +96,18 @@ class ActivityHome : AppCompatActivity() {
     }
 
     @Composable
-    private fun Settings(themeMode: ThemeMode, onThemeSelect: (ThemeMode) -> Unit) {
+    private fun Settings(themeMode: ThemeMode) {
+        val languages = mapOf(
+            AppLanguage.SYSTEM to stringResource(R.string.title_system),
+            AppLanguage.ENGLISH to stringResource(R.string.english),
+            AppLanguage.JAPANESE to stringResource(R.string.japanese)
+        )
         SettingsScreen(
             themeMode = themeMode,
-            onThemeSelect = onThemeSelect,
-            languages = stringArrayResource(R.array.arr_languages).toList(),
-            selectedLanguage = LocaleHelper.getSelectedLanguageCodePosition(this).coerceAtLeast(0),
-            onLanguageSelect = {
-                val (code, name) = LocaleHelper.getLanguageByPosition(this, it)
-                LocaleHelper.setLocale(this, code, name)
-                recreate()
-            }
+            onThemeSelect = settingsViewModel::setThemeMode,
+            languages = languages.values.toList(),
+            selectedLanguage = languages.keys.indexOf(AppLanguage.current()),
+            onLanguageSelect = { languages.keys.elementAt(it).apply() }
         )
     }
 }
