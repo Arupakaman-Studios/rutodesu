@@ -97,6 +97,18 @@ android {
         }
     }
 
+    // Lists the app's languages in the Android 13+ system settings.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    // Ship every language to every device, because the language can be changed inside the app.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     // F-Droid rejects APKs carrying this block, which is encrypted for Google Play.
     dependenciesInfo {
         includeInApk = false
@@ -139,6 +151,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.navigation3.runtime)

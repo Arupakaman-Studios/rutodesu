@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 11 and older. Only the user's settings are backed up. -->
 <full-backup-content>
+    <include domain="file" path="datastore/settings.preferences_pb" />
     <include domain="sharedpref" path="RutodesuSharedPrefs.xml" />
 </full-backup-content>

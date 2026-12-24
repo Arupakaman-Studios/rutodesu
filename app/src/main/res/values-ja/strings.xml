@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_result">結果</string>
+    <string name="title_information">情報</string>
+    <string name="title_rooted">ルート化済み</string>
+    <string name="title_not_rooted">ルート化されていません</string>
+    <string name="title_home">ホーム</string>
+    <string name="title_settings">設定</string>
+    <string name="title_about">アプリについて</string>
+    <string name="title_device">端末</string>
+    <string name="title_rei">レイ</string>
+    <string name="title_personalization">カスタマイズ</string>
+    <string name="title_theme">テーマ</string>
+    <string name="title_light">ライト</string>
+    <string name="title_dark">ダーク</string>
+    <string name="title_system">システム</string>
+    <string name="title_zebrine">ゼブリナ</string>
+    <string name="title_change_language">言語を変更</string>
+    <string name="title_unchecked">未チェック</string>
+    <string name="title_get_more_info">詳細情報</string>
+    <string name="title_share_via">共有方法：</string>
+    <string name="title_send_via">送信方法：</string>
+    <string name="title_contact">お問い合わせ</string>
+    <string name="title_share">共有</string>
+    <string name="title_rate">評価する</string>
+    <string name="title_select_language_colon">言語を選択：</string>
+    <string name="title_root_god">root == 神</string>
+    <string name="title_root_given">root権限</string>
+    <string name="action_check">チェック</string>
+    <string name="action_select">選択</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_check_again">もう一度チェック</string>
+    <string name="action_yes">あり</string>
+    <string name="action_no">なし</string>
+    <string name="msg_installed">インストール済み</string>
+    <string name="msg_not_installed">未インストール</string>
+    <string name="msg_on">オン</string>
+    <string name="msg_off">オフ</string>
+    <string name="msg_unknown">不明</string>
+    <string name="msg_app_dedicated">このアプリをレイに捧げます</string>
+    <string name="msg_found">検出</string>
+    <string name="msg_not_found">検出なし</string>
+    <string name="msg_enter_your_message">ここにメッセージを入力してください…</string>
+    <string name="msg_share_rutodesu">端末がルート化されているかどうかや、その他の詳しい情報を確認できるアプリです。ダウンロードはこちら：\n</string>
+    <string name="msg_about_rutodesu">rutodesuは、Arupakaman Studiosの<a href="https://www.linkedin.com/in/nareshnathnnk/">Naresh Nath</a>が開発しました。Arupakaman Studiosは、さまざまなアプリやサービスに取り組む独立系開発者のグループです。\nご意見やアプリのご提案は、メールでお送りください。</string>
+    <string name="msg_about_root" formatted="false">root権限を持つユーザーは、端末上では神のような存在です。そのため、100%確実なroot検出アプリは存在しません。</string>
+    <string name="desc_current_language_colon">現在の言語：</string>
+    <string name="cont_desc_ruto_art_home">アート画像</string>
+    <string name="cont_desc_drawer_icon">メニュー</string>
+    <string name="msg_home_back_press_again_to_exit">もう一度押すと終了します</string>
+</resources>
