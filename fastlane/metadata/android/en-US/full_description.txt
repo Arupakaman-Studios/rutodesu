@@ -1,0 +1,8 @@
+rutodesu checks whether your device is rooted, and shows what it found.
+
+* Looks for su, Magisk, KernelSU, APatch, root management apps, test keys, writable system paths and dangerous properties
+* Shows bootloader state, verified boot, busybox, Xposed, kernel and build details
+* Copy or share the full report
+* Five themes, English and Japanese
+
+No root detection app can ever be 100% effective, as a user with root is basically god on the device.
